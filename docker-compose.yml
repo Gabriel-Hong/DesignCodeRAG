@@ -1,0 +1,20 @@
+# Elasticsearch + Nori plugin (Ubuntu 서버에서 실행)
+# Windows에서는 포트 포워딩으로 접속
+services:
+  elasticsearch:
+    image: elasticsearch:8.17.0
+    container_name: design-code-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    # Nori 플러그인 설치 후 재시작 필요:
+    #   docker exec design-code-es bin/elasticsearch-plugin install analysis-nori
+    #   docker restart design-code-es
+
+volumes:
+  es_data:

@@ -1,0 +1,42 @@
+# ── LLM ──────────────────────────────────────────────
+llm:
+  model: "gpt-5-mini"
+  max_tokens: 2048
+
+# ── Embedding ────────────────────────────────────────
+embedding:
+  model: "text-embedding-3-small"
+  dimensions: 1536
+  batch_size: 100
+
+# ── Chunking ─────────────────────────────────────────
+chunking:
+  max_tokens: 512
+  overlap_tokens: 64
+  # tiktoken encoding (GPT-4o / GPT-5 계열 공용)
+  encoding: "o200k_base"
+
+# ── Elasticsearch ────────────────────────────────────
+elasticsearch:
+  index_name: "design-code"
+
+# ── Search ───────────────────────────────────────────
+search:
+  top_k: 5
+  num_candidates_multiplier: 5       # top_k * 5
+  # 하이브리드 검색 가중치 (BM25 + kNN)
+  bm25_boost: 0.3
+  knn_boost: 0.7
+  section_title_boost: 0.3
+
+# ── OCR (GPT Vision) ────────────────────────────────
+ocr:
+  model: "gpt-5-mini"
+  max_tokens: 4096
+  dpi: 300
+  # 스캔 PDF 감지 기준: 페이지당 텍스트 문자 수가 이 값 미만이면 스캔으로 판정
+  scanned_threshold: 50
+
+# ── Conversation ─────────────────────────────────────
+conversation:
+  max_history: 5

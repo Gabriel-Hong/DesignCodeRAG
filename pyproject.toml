@@ -1,0 +1,30 @@
+[project]
+name = "design-code-rag"
+version = "0.1.0"
+description = "RAG system for Korean structural engineering codes and seismic design guidelines"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=2.8.0",
+    "pymupdf>=1.25.0",
+    "pymupdf4llm>=0.2.0",
+    "elasticsearch>=8.16.0,<9",
+    "pyyaml>=6.0.3",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
+    "click>=8.1.0",
+    "tiktoken>=0.7.0",
+]
+
+[project.scripts]
+design-code-rag = "src.cli.app:main"
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
