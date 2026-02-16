@@ -22,31 +22,27 @@ class PDFParser:
             [{"page": 1, "text": "...markdown..."}, ...]
         """
         path = str(pdf_path)
-        doc = fitz.open(path)
-        pages: list[dict] = []
-
-        for page_num in range(len(doc)):
-            md = pymupdf4llm.to_markdown(
-                path,
-                pages=[page_num],
-                table_strategy="lines_strict",
-            )
-            pages.append({"page": page_num + 1, "text": md})
-
-        doc.close()
-        return pages
+        md_pages = pymupdf4llm.to_markdown(
+            path,
+            table_strategy="lines_strict",
+            page_chunks=True,
+        )
+        return [
+            {"page": chunk["metadata"]["page"] + 1, "text": chunk["text"]}
+            for chunk in md_pages
+        ]
 
     def parse_pages(self, pdf_path: str | Path, page_numbers: list[int]) -> list[dict]:
         """Parse specific pages (1-indexed) from a text-based PDF."""
         path = str(pdf_path)
-        pages: list[dict] = []
-
-        for page_num in page_numbers:
-            md = pymupdf4llm.to_markdown(
-                path,
-                pages=[page_num - 1],  # pymupdf4llm uses 0-indexed
-                table_strategy="lines_strict",
-            )
-            pages.append({"page": page_num, "text": md})
-
-        return pages
+        zero_indexed = [p - 1 for p in page_numbers]
+        md_pages = pymupdf4llm.to_markdown(
+            path,
+            pages=zero_indexed,
+            table_strategy="lines_strict",
+            page_chunks=True,
+        )
+        return [
+            {"page": chunk["metadata"]["page"] + 1, "text": chunk["text"]}
+            for chunk in md_pages
+        ]
